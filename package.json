@@ -21,7 +21,7 @@
     "test:e2e": "npm run build && node test/e2e/run.mjs"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "playwright": "^1.65.1",
     "typescript": "^7.0.2"
   },
