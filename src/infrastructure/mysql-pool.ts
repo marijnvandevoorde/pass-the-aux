@@ -1,5 +1,6 @@
 // the one place the sanctioned `mysql2` runtime dependency is
 // imported. Everything else talks to MySQL through the Storage ports.
+import { readFileSync } from "node:fs";
 import { createPool } from "mysql2/promise";
 import type { Pool } from "mysql2/promise";
 import type { Config } from "./config.ts";
@@ -17,6 +18,13 @@ export function createDbPool(db: Config["db"]): Db {
     waitForConnections: true,
     enableKeepAlive: true,
     namedPlaceholders: true,
+    // With a CA (production: HeatWave, like sv-backup's --ssl-ca) the password
+    // only travels inside verified TLS. Without one (dev DB) the connection is
+    // plain, and mysql2 >= 3.26 must be allowed to fetch the server's RSA key
+    // for caching_sha2_password logins on a cold auth cache.
+    ...(db.sslCa
+      ? { ssl: { ca: readFileSync(db.sslCa, "utf8"), rejectUnauthorized: true, verifyIdentity: true } }
+      : { allowPublicKeyRetrieval: true }),
   });
 }
 

@@ -20,7 +20,7 @@ async function startAuthServer(registrationOpen = true): Promise<{
     bodyLimitBytes: 1_000_000,
     publicBaseUrl: "http://localhost:5174",
     storageDriver: "sqlite",
-    db: { host: "", port: 0, user: "", password: "", database: "" },
+    db: { host: "", port: 0, user: "", password: "", database: "", sslCa: "" },
     sqlitePath: path.join(musicDir, ".pass-the-aux.sqlite"),
     sessionSecret: "this-is-a-strong-enough-secret-key",
     coverLookup: false,

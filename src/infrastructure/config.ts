@@ -34,6 +34,10 @@ export interface Config {
     user: string;
     password: string;
     database: string;
+    /** Path of the CA (PEM) that signed the server's certificate. Set:
+     *  TLS, server verified against it (chain + host name). Empty: plain
+     *  TCP, for a local or docker-network dev DB only. */
+    sslCa: string;
   };
   /** Filesystem path of the SQLite database (only meaningful when
    *  storageDriver === "sqlite"). Defaults to a `.pass-the-aux.sqlite`
@@ -113,6 +117,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
       user: (env.DB_USER ?? "").trim() || "passtheaux",
       password: env.DB_PASSWORD ?? "",
       database: (env.DB_NAME ?? "").trim() || "passtheaux",
+      sslCa: (env.DB_SSL_CA ?? "").trim(),
     },
     sqlitePath: path.resolve(
       (env.SQLITE_PATH ?? "").trim() ||

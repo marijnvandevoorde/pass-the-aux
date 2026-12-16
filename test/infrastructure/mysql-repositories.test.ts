@@ -1,30 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadEnv, loadConfig } from "../../src/infrastructure/config.ts";
-import { createDbPool, type Db } from "../../src/infrastructure/mysql-pool.ts";
+import { mysqlOrSkip } from "./_mysql.ts";
 import { MysqlAnalysisRepository } from "../../src/infrastructure/mysql-analysis-repository.ts";
 import { MysqlCrateRepository } from "../../src/infrastructure/mysql-crate-repository.ts";
 
 // Integration test against the dev MySQL (docker-compose.mysql.yml).
-// Skips cleanly when no DB is reachable so `npm test` stays green
+// Skips only when no DB is listening so `npm test` stays green
 // without Docker.
-loadEnv();
-const db = loadConfig().db;
-
-async function reachable(): Promise<Db | null> {
-  try {
-    const pool = createDbPool({ ...db });
-    await pool.query("SELECT 1");
-    return pool;
-  } catch {
-    return null;
-  }
-}
 
 test("MySQL repositories round-trip (skips without a DB)", async (t) => {
-  const pool = await reachable();
+  const pool = await mysqlOrSkip();
   if (!pool) {
-    t.skip("no MySQL reachable (start docker-compose.mysql.yml)");
+    t.skip("no MySQL listening (start docker-compose.mysql.yml)");
     return;
   }
   try {
@@ -152,9 +139,9 @@ test("MySQL repositories round-trip (skips without a DB)", async (t) => {
 });
 
 test("MySQL waveforms round-trip (skips without a DB)", async (t) => {
-  const pool = await reachable();
+  const pool = await mysqlOrSkip();
   if (!pool) {
-    t.skip("no MySQL reachable (start docker-compose.mysql.yml)");
+    t.skip("no MySQL listening (start docker-compose.mysql.yml)");
     return;
   }
   const { MysqlWaveformRepository } = await import("../../src/infrastructure/mysql-waveform-repository.ts");
