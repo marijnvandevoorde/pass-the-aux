@@ -21,12 +21,12 @@
     "test:e2e": "npm run build && node test/e2e/run.mjs"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "playwright": "^1.65.1",
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.0",
     "typescript": "^7.0.2"
   },
   "dependencies": {
     "aws4fetch": "1.0.20",
-    "mysql2": "^3.24.6"
+    "mysql2": "^3.25.0"
   }
 }
