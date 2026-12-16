@@ -27,6 +27,6 @@
   },
   "dependencies": {
     "aws4fetch": "1.0.20",
-    "mysql2": "^3.25.0"
+    "mysql2": "^3.26.6"
   }
 }

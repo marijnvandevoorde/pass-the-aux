@@ -45,6 +45,7 @@ test("db config has sane defaults and reads DB_* env", () => {
     user: "passtheaux",
     password: "",
     database: "passtheaux",
+    sslCa: "",
   });
   const c = loadConfig({
     DB_HOST: "db.local",
@@ -52,6 +53,7 @@ test("db config has sane defaults and reads DB_* env", () => {
     DB_USER: "u",
     DB_PASSWORD: "p",
     DB_NAME: "n",
+    DB_SSL_CA: "/etc/mysql-ca/ca.pem",
     SESSION_SECRET: "s3cret",
   } as NodeJS.ProcessEnv);
   assert.deepEqual(c.db, {
@@ -60,6 +62,7 @@ test("db config has sane defaults and reads DB_* env", () => {
     user: "u",
     password: "p",
     database: "n",
+    sslCa: "/etc/mysql-ca/ca.pem",
   });
   assert.equal(c.sessionSecret, "s3cret");
 });

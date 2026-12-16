@@ -29,6 +29,7 @@ async function startServer(
       user: "passtheaux",
       password: "",
       database: "passtheaux",
+      sslCa: "",
     },
     sqlitePath: path.join(musicDir, ".pass-the-aux.sqlite"),
     sessionSecret: "test-secret",

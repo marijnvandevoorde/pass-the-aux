@@ -21,12 +21,6 @@ updates:
         update-types:
           - "minor"
           - "patch"
-    ignore:
-      # mysql2 3.26 refuses to fetch the server RSA key without TLS, so caching_sha2
-      # logins over a plain connection fail (the MySQL tests then skip, CI stays green).
-      # Held at 3.25 until the connection is adapted; see the "adapt to mysql2 3.26" PR.
-      - dependency-name: "mysql2"
-        versions: [">= 3.26.0"]
     cooldown:
       default-days: 3
 
