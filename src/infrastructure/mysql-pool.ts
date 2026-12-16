@@ -17,6 +17,11 @@ export function createDbPool(db: Config["db"]): Db {
     waitForConnections: true,
     enableKeepAlive: true,
     namedPlaceholders: true,
+    // The pool talks plain TCP to HeatWave (caching_sha2_password). mysql2 >= 3.26
+    // no longer fetches the server's RSA key without TLS unless this is set; it is
+    // what mysql2 did by default before. shortcut: switch to TLS (ssl + the HeatWave
+    // CA, like the backup job) to drop it.
+    allowPublicKeyRetrieval: true,
   });
 }
 
