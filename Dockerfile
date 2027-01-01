@@ -29,7 +29,11 @@ RUN apk add --no-cache ffmpeg
 
 COPY package.json package-lock.json server.ts ./
 # Only the sanctioned runtime dep (mysql2); devDependencies excluded.
-RUN npm ci --omit=dev
+# apk upgrade picks up Alpine fixes before the base image is rebuilt. Nothing runs npm at
+# runtime, and its bundled tar carries open CVEs, so it goes.
+RUN npm ci --omit=dev \
+ && apk upgrade --no-cache \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /root/.npm
 COPY src ./src
 COPY public ./public
 COPY --from=build /app/public/js ./public/js
